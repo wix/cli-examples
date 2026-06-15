@@ -1,0 +1,6 @@
+{
+  "appId": "<APP_ID>",
+  "namespace": "<APP_NAMESPACE>",
+  "projectId": "faq-manager",
+  "projectType": "App"
+}
