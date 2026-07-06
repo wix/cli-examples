@@ -1,0 +1,7 @@
+{
+  "appId": "<APP_ID>",
+  "namespace": "<APP_NAMESPACE>",
+  "projectId": "calculator-form",
+  "codeIdentifier": "<CODE_IDENTIFIER>",
+  "projectType": "App"
+}
