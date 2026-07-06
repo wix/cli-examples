@@ -1,8 +1,8 @@
-# Calculator Form
+# Editor React Component Extension - Calculator Form Widget
 
-A [Wix CLI](https://dev.wix.com/docs/wix-cli/guides/about-the-wix-cli) app that demonstrates an **Editor React Component** extension — a React-based site widget with auto-generated editor panels for [Wix Harmony](https://dev.wix.com/docs/build-apps/get-started/overview/about-wix-harmony-and-apps).
+A [Wix CLI](https://dev.wix.com/docs/wix-cli/guides/about-the-wix-cli) app that demonstrates an **Editor React Component** extension — a React-based site widget with auto-generated editor panels for [Wix Harmony](https://dev.wix.com/docs/build-apps/get-started/overview/about-wix-harmony-and-apps) and future platforms.
 
-Site owners add the **Calculator Form** component to a Harmony page, enter numeric values, tap **Calculate total**, and see the sum. All labels, field configuration, and styling are editable in the editor through **auto panels** — no custom settings panel code required.
+Site owners can add the **Calculator Form** component to a Harmony site, customize it through the auto-generated manifest, and use the widget to enter numeric values, tap **Calculate total**, and see the sum. All labels, field configuration, and styling are editable in the editor through **auto panels** — no custom settings panel code required.
 
 Use this guide to explore the app, run it locally, connect AI tools (Wix Skills + Wix MCP), and rebuild the same pattern in your own Wix CLI project.
 
@@ -15,19 +15,18 @@ Use this guide to explore the app, run it locally, connect AI tools (Wix Skills 
 1. [What This App Does](#what-this-app-does)
 2. [Features](#features)
 3. [What Is an Editor React Component Extension?](#what-is-an-editor-react-component-extension)
-4. [Architecture](#architecture)
-5. [Project Structure](#project-structure)
-6. [Prerequisites](#prerequisites)
-7. [Quick Start](#quick-start)
-8. [Connect Wix Skills](#connect-wix-skills)
-9. [Connect Wix MCP](#connect-wix-mcp)
-10. [Build This App Yourself](#build-this-app-yourself)
-11. [Editor React Component Files](#editor-react-component-files)
-12. [Manifest and Auto Panels](#manifest-and-auto-panels)
-13. [Extensions in This App](#extensions-in-this-app)
-14. [Manual Steps After Install](#manual-steps-after-install)
-15. [CLI Commands Reference](#cli-commands-reference)
-16. [Resources](#resources)
+4. [Project Structure](#project-structure)
+5. [Prerequisites](#prerequisites)
+6. [Quick Start](#quick-start)
+7. [Connect Wix Skills](#connect-wix-skills)
+8. [Connect Wix MCP](#connect-wix-mcp)
+9. [Build This App Yourself](#build-this-app-yourself)
+10. [Editor React Component Files](#editor-react-component-files)
+11. [Manifest and Auto Panels](#manifest-and-auto-panels)
+12. [Extensions in This App](#extensions-in-this-app)
+13. [Manual Steps After Install](#manual-steps-after-install)
+14. [CLI Commands Reference](#cli-commands-reference)
+15. [Resources](#resources)
 
 ---
 
@@ -42,18 +41,13 @@ This example app ships a single **Editor React Component** — a calculator form
 
 Unlike a [custom element site widget](https://dev.wix.com/docs/build-apps/develop-your-app/extensions/site-extensions/site-widgets/about-site-widget-extensions) (which requires you to build and maintain a settings panel), an Editor React Component declares what's editable in a **manifest**. Wix Harmony reads that manifest and builds matching [auto panels](https://dev.wix.com/docs/build-apps/develop-your-app/extensions/site-extensions/editor-react-components/auto-panels/about-auto-panels) for text, design, layout, and more.
 
-The app also includes a minimal **dashboard page** scaffold (empty state) — the calculator itself lives entirely on the site as an Editor React Component.
-
 ---
 
 ## Features
 
-- **Editor React Component** — React widget with Harmony-native editing experience
+- **Editor React Component** — React widget with a Harmony and future-platform editing experience
 - **Auto panels** — Text, design, and layout controls generated from the manifest (no custom panel code)
 - **Configurable fields** — `arrayItems` data type lets site owners add, remove, and label input fields
-- **Two-step UX** — Form view and results view managed with React state
-- **Editor styling** — CSS module classes paired with manifest `cssProperties` and `elements` for per-part design controls
-- **Accessibility** — Supports `direction` and `a11y` props from `@wix/editor-react-types`
 - **AI-ready** — Includes Wix Skills and Wix MCP configuration for building with coding agents
 
 ---
@@ -64,13 +58,13 @@ An [Editor React Component extension](https://dev.wix.com/docs/build-apps/develo
 
 | Part | Purpose |
 |------|---------|
-| **React component** | Your UI code — renders in Harmony and on the live site |
+| **React component** | Your UI code — renders in Harmony and future platforms and on the live site |
 | **Manifest** | Declares what's customizable (text, images, CSS, layout, elements) so the editor builds auto panels |
 
 ### How it works
 
 1. You build the React component and add CSS class selectors to elements you want the editor to target.
-2. The CLI **auto-generates** most of the manifest from your component (`my-calculator-form.generated.ts`).
+2. The CLI **auto-generates** the manifest from your component (`my-calculator-form.generated.ts`).
 3. You override installation, layout, and display settings in the hand-edited extension file (`my-calculator-form.extension.ts`).
 4. When a site owner adds your component, Harmony reads the manifest, builds auto panels, and passes data changes as **props** and style changes as **CSS** on matching selectors.
 
@@ -93,27 +87,10 @@ graph TD
 
 ### Important constraints
 
-- **Harmony only** — Editor React Components work on [Wix Harmony](https://dev.wix.com/docs/build-apps/get-started/overview/about-wix-harmony-and-apps) sites. They are **not** supported on classic Wix Editor or Wix Studio sites.
+- **Harmony and future platforms only** — Editor React Components currently work only on [Wix Harmony](https://dev.wix.com/docs/build-apps/get-started/overview/about-wix-harmony-and-apps) sites. They are **not** supported on classic Wix Editor or Wix Studio sites, but support for future Wix platforms is planned.
 - **Alpha feature** — Editor React Components are currently in alpha and may change.
 - **No custom panels** — You configure everything through the manifest; you cannot ship your own React settings panel.
 - **Manifest regeneration** — After manual changes to component structure or selectors, run `npm run build` and `npx wix generate manifest` so the auto-generated manifest stays in sync.
-
----
-
-## Architecture
-
-This project has two layers:
-
-1. **Site layer (Editor React Component)** — `src/extensions/site/components/my-calculator-form/` contains the React component, CSS module, auto-generated manifest, and extension registration. This is the core of the example.
-2. **Dashboard layer (optional scaffold)** — `src/extensions/dashboard/pages/my-page/` is a placeholder dashboard page generated with the Basic App template. The calculator does not require dashboard logic.
-
-Both extensions are registered in `src/extensions.ts`:
-
-```ts
-export default app()
-  .use(myPage)
-  .use(myCalculatorForm);
-```
 
 ---
 
@@ -149,7 +126,7 @@ calculator-form/
 | **Wix account** | [Sign up](https://www.wix.com/) if needed |
 | **Wix Dev Center app** | Create a custom app (see Quick Start) |
 | **Harmony test site** | Editor React Components require a Harmony site for testing |
-| **AI editor (optional)** | [Cursor](https://cursor.com/), Claude Code, or Gemini with MCP support |
+| **AI editor (optional)** | [Cursor](https://cursor.com/), Claude Code with Wix MCP and Skills |
 
 ---
 
@@ -318,7 +295,9 @@ The agent should:
 1. Implement `my-calculator-form.tsx` with React state for form values, view switching (`form` / `results`), and sum calculation.
 2. Add CSS module classes that match manifest selectors (e.g. `.calculator-form`, `.title`, `.number-input`, `.submit-button`).
 3. Export `defaultProps` for editor defaults.
-4. Run `npm run build` and regenerate the manifest so editor capabilities stay in sync.
+4. Run `npm run build` and `npx wix generate manifest` so editor capabilities stay in sync.
+
+> When using an AI agent with Wix Skills, these commands are usually run automatically. When editing manually, run them yourself after every structural change.
 
 If you edit the component manually after generation:
 
@@ -353,10 +332,15 @@ editorElement: withEditorElementDefaults({
 
 ### Phase 5 — Validate and test on Harmony
 
+Before starting local development, make sure the manifest is up to date:
+
 ```bash
 npm run build
+npx wix generate manifest   # required when building manually
 npm run dev
 ```
+
+> **Manifest command:** If you built the component with an AI agent that follows Wix Skills, it typically runs `npm run build` and `npx wix generate manifest` for you as part of the workflow. If you edited the component manually, you must run both commands yourself in the terminal whenever you change component structure, props, or CSS selectors. Skipping `npx wix generate manifest` means the editor may not expose the correct auto panels.
 
 1. Select a **Harmony** site when prompted.
 2. Open the Harmony editor — the widget should appear on the page.
@@ -400,7 +384,25 @@ For Harmony to style and configure your component:
 
 ## Manifest and Auto Panels
 
-The manifest (in `my-calculator-form.generated.ts`) declares what site owners can customize. Key sections for this calculator:
+The manifest (in `my-calculator-form.generated.ts`) declares what site owners can customize. The CLI generates this file from your React component — you should not edit it by hand.
+
+### Regenerating the manifest
+
+After any change to component structure, props, or CSS class selectors, regenerate the manifest so the editor stays in sync:
+
+```bash
+npm run build
+npx wix generate manifest
+```
+
+| Workflow | Who runs the manifest command? |
+|----------|-------------------------------|
+| **Building with an AI agent** | The agent (via Wix Skills) typically runs `npm run build` and `npx wix generate manifest` automatically as part of the build workflow |
+| **Building manually** | **You** must run both commands in the terminal after every structural change — this step is easy to skip but should not be |
+
+The manifest is what tells Harmony which editor capabilities (auto panels, design controls, text fields) are available for your component. If the generated file is out of date, site owners may not see the panels or styling options you expect.
+
+Key sections for this calculator:
 
 ### Root `data` properties
 
