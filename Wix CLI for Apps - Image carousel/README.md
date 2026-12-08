@@ -130,7 +130,7 @@ export default app()
 
 ```bash
 git clone https://github.com/wix/cli-examples.git
-cd "cli-examples/CLI App - Image Carousel"
+cd "cli-examples/Wix CLI for Apps - Image carousel"
 npm install
 ```
 
