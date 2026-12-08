@@ -1,0 +1,247 @@
+/*
+ * Mirrors the carousel preview of the Gallery Manager dashboard:
+ * 2:1 frame, rounded corners, dark gradient caption at the bottom, white round arrows and pill dots.
+ * Responsive through container queries on the component itself (it is placed in layouts of any width).
+ * Selectors that start with a global class (`carousel-title`, ...) are exposed to the editor as design elements.
+ */
+
+.imageCarousel {
+  position: relative;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background-color: #162d3d;
+  border-radius: 12px;
+  container-type: inline-size;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+}
+
+.imageCarousel:focus-visible {
+  outline: 2px solid #3899ec;
+  outline-offset: 2px;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease,
+    visibility 0s linear 0.5s;
+}
+
+.slideActive {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 48px 60px 42px;
+  background: linear-gradient(to top, rgba(22, 45, 61, 0.85), rgba(22, 45, 61, 0));
+}
+
+.title {
+  margin: 0;
+  color: #ffffff;
+  font: bold 28px/1.25 sans-serif;
+  text-align: start;
+}
+
+.description {
+  display: block;
+  margin: 0;
+  color: #ffffff;
+  font: normal 14px/1.5 sans-serif;
+  text-align: start;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 6px 18px;
+  color: #162d3d;
+  font: 500 14px/1.5 sans-serif;
+  text-decoration: none;
+  background-color: #ffffff;
+  border-radius: 18px;
+  transition: opacity 0.2s ease;
+}
+
+.button:hover {
+  opacity: 0.85;
+}
+
+.button:focus-visible {
+  outline: 2px solid #3899ec;
+  outline-offset: 2px;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: #162d3d;
+  cursor: pointer;
+  background: #ffffff;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(22, 45, 61, 0.3);
+  transform: translateY(-50%);
+  transition: opacity 0.2s ease;
+}
+
+.arrow:hover {
+  opacity: 0.85;
+}
+
+.arrow:focus-visible,
+.dot:focus-visible {
+  outline: 2px solid #3899ec;
+  outline-offset: 2px;
+}
+
+.arrowPrev {
+  left: 12px;
+}
+
+.arrowNext {
+  right: 12px;
+}
+
+.dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.5);
+  border: none;
+  border-radius: 4px;
+  pointer-events: auto;
+  transition:
+    width 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.dotActive {
+  width: 24px;
+  background: #ffffff;
+}
+
+/* No data yet: the structure is rendered but its slide stays hidden. */
+.pending .slide {
+  visibility: hidden;
+}
+
+/* Live site while loading: reserve the space, show nothing. */
+.concealed {
+  visibility: hidden;
+}
+
+.hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 24px;
+  color: #ffffff;
+  font: normal 14px/1.5 sans-serif;
+  text-align: center;
+}
+
+/* ---- Responsive: tablet, phone, very narrow ---- */
+
+@container (max-width: 640px) {
+  .caption {
+    gap: 6px;
+    padding: 40px 56px 40px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+}
+
+@container (max-width: 420px) {
+  .caption {
+    padding: 32px 16px 36px;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .arrow {
+    width: 30px;
+    height: 30px;
+  }
+
+  .arrowPrev {
+    left: 8px;
+  }
+
+  .arrowNext {
+    right: 8px;
+  }
+}
+
+@container (max-width: 280px) {
+  .title {
+    font-size: 16px;
+  }
+
+  .arrow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .button,
+  .arrow,
+  .dot {
+    transition: none;
+  }
+}
