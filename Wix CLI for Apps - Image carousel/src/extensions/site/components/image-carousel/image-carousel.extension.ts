@@ -15,7 +15,8 @@ const editorElementWithDefaults = withEditorElementDefaults(
 
 export default extensions.editorReactComponent({
   id: 'ca0733b3-01d1-459e-aa57-e79737dbcf1b',
-  type: 'identifier_image_carousel.ImageCarousel',
+  // Must be `<your code identifier>.ImageCarousel` (see README, Quick Start).
+  type: '<YOUR_CODE_IDENTIFIER>.ImageCarousel',
   displayName: "Image Carousel",
   description: "Image Carousel",
   editorElement: deepmerge(

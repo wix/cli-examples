@@ -11,7 +11,7 @@ export default defineWixConfig({
       appId,
       projectId: 'image-carousel',
       namespace: '<YOUR_APP_NAMESPACE>',
-      codeIdentifier: 'identifier_image_carousel',
+      codeIdentifier: '<YOUR_CODE_IDENTIFIER>',
     }),
     zeroConfig({ appId }),
   ],
